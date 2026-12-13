@@ -1,0 +1,22 @@
+Options -Indexes
+
+# Cookie sesi tidak bisa dibaca JavaScript dan hanya dikirim ke situs ini.
+<IfModule mod_php.c>
+  php_flag session.cookie_httponly on
+  php_value session.cookie_samesite Lax
+  php_flag session.use_strict_mode on
+  # Aktifkan baris di bawah setelah website berjalan di HTTPS:
+  # php_flag session.cookie_secure on
+</IfModule>
+
+# Folder dan file internal tidak boleh diakses langsung lewat browser
+RedirectMatch 404 ^(.*/)?(database|storage|includes|config)(/|$)
+<FilesMatch "\.(sql|log|bak|env|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

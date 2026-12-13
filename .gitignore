@@ -1,0 +1,7 @@
+# Log & file sementara
+storage/*.txt
+storage/*.log
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

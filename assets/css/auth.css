@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; }
+
+.auth-header {
+  padding: 20px 40px;
+  border-bottom: 1px solid #ddd;
+}
+.auth-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.auth-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 20px;
+}
+.auth-box { width: 100%; max-width: 440px; }
+
+.auth-box h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 44px;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.auth-sub { color: #5f6769; margin-bottom: 28px; line-height: 1.5; }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #000;
+  font: inherit;
+  background: #fff;
+}
+.field input:focus { outline: 2px solid #000; outline-offset: 2px; }
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn:hover { background: #fff; color: #000; }
+
+.pesan {
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border: 1px solid;
+  line-height: 1.4;
+}
+.pesan.error { border-color: #c8001a; color: #c8001a; }
+.pesan.sukses { border-color: #000; background: #eceff1; }
+
+.pindah { margin-top: 24px; text-align: center; }
+.pindah a { font-weight: 700; }
+
+@media (max-width: 600px) {
+  .auth-header { padding: 16px 20px; }
+  .auth-wrap { padding: 36px 20px; }
+}
+
+/* Latar pola logo Sintverse (sama dengan toko) */
+body {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .84), rgba(255, 255, 255, .84)),
+    url('../img/pola-sintverse.png');
+  background-size: auto, 300px auto;
+  background-repeat: repeat;
+}
+.auth-header { background: #fff; }
+@media (max-width: 600px) { body { background-size: auto, 210px auto; } }
+.auth-box { background: #fff; border: 1px solid #ddd; padding: 32px; }
+@media (max-width: 600px) { .auth-box { padding: 22px; } }
+
+
+/* =====================================================================
+   TEMA SINTVERSE — Masuk & daftar
+   ===================================================================== */
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #14102b;
+  background-color: #fbfaff;
+  background-image:
+    radial-gradient(900px 500px at 85% -5%, rgba(167, 139, 250, .24), transparent 62%),
+    radial-gradient(800px 480px at -5% 90%, rgba(196, 181, 253, .2), transparent 60%),
+    linear-gradient(rgba(251, 250, 255, .93), rgba(251, 250, 255, .93)),
+    url('../img/pola-sintverse.png');
+  background-size: auto, auto, auto, 300px auto;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 600px) { body { background-size: auto, auto, auto, 210px auto; } }
+::selection { background: #e9dcff; color: #4c1d95; }
+
+.auth-header {
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ece7f7;
+}
+.auth-logo {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 28px;
+  letter-spacing: 7px;
+  background: linear-gradient(90deg, #14102b 0%, #14102b 44%, #7c3aed 58%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-box {
+  background: #fff;
+  border: 1px solid #ece7f7;
+  border-radius: 24px;
+  box-shadow: 0 2px 4px rgba(20, 16, 43, .04), 0 20px 50px rgba(124, 58, 237, .12);
+}
+.auth-box h1 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #14102b 0%, #2a1f5c 40%, #7c3aed 80%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.auth-sub { color: #6b6880; font-size: 15px; }
+
+.field label {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6b6880;
+}
+.field input {
+  border: 1px solid #ece7f7;
+  border-radius: 12px;
+  background: #fdfcff;
+  color: #14102b;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:hover { border-color: #dccdfb; }
+.field input:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167, 139, 250, .25); }
+
+.btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #6d4bf5 100%);
+  border: 0;
+  border-radius: 12px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, .32);
+  transition: filter .2s, box-shadow .2s;
+}
+.btn:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #6d4bf5 100%);
+  color: #fff;
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, .28), 0 10px 28px rgba(124, 58, 237, .38);
+}
+.btn:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+
+.pesan { border-radius: 12px; font-size: 14.5px; }
+.pesan.error { background: #fff1f3; border-color: #fecdd3; color: #be123c; }
+.pesan.sukses { background: #f4eefe; border-color: #e3d7fc; color: #4c1d95; }
+
+.pindah { font-size: 15px; color: #6b6880; }
+.pindah a { color: #7c3aed; text-decoration: none; }
+.pindah a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Logo header: ikon kotak + SINT(VERSE) + DIGITAL UNIVERSE ---------- */
+.logo, .auth-logo {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: none; -webkit-text-fill-color: initial;
+  letter-spacing: 0; text-decoration: none; line-height: 1;
+}
+.merek-ikon {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  border-radius: 10px; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2a1863 0%, #0d0a1a 75%);
+  border: 2px solid #7c3aed;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, .18), 0 4px 14px rgba(124, 58, 237, .35);
+  display: flex; align-items: center; justify-content: center;
+}
+.merek-ikon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.merek-teks { display: flex; flex-direction: column; gap: 5px; }
+.merek-nama {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700; font-size: 22px; letter-spacing: 6px;
+  color: #14102b;
+}
+.merek-nama b {
+  font-weight: 700;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.merek-teks small {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-weight: 600; font-size: 9.5px; letter-spacing: 3.2px;
+  color: #7c3aed;
+}
+.logo:hover .merek-ikon, .auth-logo:hover .merek-ikon { box-shadow: 0 0 0 4px rgba(167, 139, 250, .28), 0 6px 18px rgba(124, 58, 237, .45); }
+@media (max-width: 480px) {
+  .merek-ikon { width: 38px; height: 38px; flex-basis: 38px; }
+  .merek-nama { font-size: 18px; letter-spacing: 4px; }
+  .merek-teks small { font-size: 8.5px; letter-spacing: 2.4px; }
+}
+

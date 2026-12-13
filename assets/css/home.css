@@ -1,0 +1,1081 @@
+/* ===== Beranda Sintverse: banner, flash sale, baru masuk, katalog ===== */
+
+.home .blok { margin-top: 56px; }
+.home h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 34px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.blok-kepala { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.blok-kepala h2 { display: flex; align-items: center; gap: 10px; }
+.blok-sub { margin: 6px 0 20px; color: var(--teks-abu); font-size: 17px; }
+
+/* ---------- 1. Banner ---------- */
+.hero { position: relative; background: #000; color: #fff; }
+.hero-track { display: grid; }
+.slide {
+  grid-area: 1 / 1;
+  min-height: 400px;
+  padding: 48px 80px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility .5s;
+}
+.slide.aktif { opacity: 1; visibility: visible; }
+.slide-kecil {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 6px;
+  font-size: 20px;
+  color: #ccc;
+}
+.home .slide-judul {
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 1;
+  letter-spacing: 4px;
+  margin: 8px 0 24px;
+}
+.slide-teks { max-width: 560px; font-size: 20px; line-height: 1.5; margin-bottom: 24px; }
+.slide-tombol {
+  background: #fff;
+  color: #000;
+  padding: 14px 32px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid #fff;
+}
+.slide-tombol:hover { background: #000; color: #fff; }
+
+.kode-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.kode {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kode span { font-size: 14px; letter-spacing: 2px; color: #ccc; }
+.kode strong { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; letter-spacing: 2px; line-height: 1; }
+.kode b { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; letter-spacing: 1px; }
+.kode small { color: #ccc; font-size: 14px; }
+
+.hero-panah {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  border: 1px solid #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hero-panah:hover { background: #fff; color: #000; }
+.hero-panah.kiri { left: 12px; }
+.hero-panah.kanan { right: 12px; }
+
+.hero-kontrol {
+  position: absolute;
+  left: 0; right: 0; bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.hero-jeda {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hero-jeda:hover { background: #fff; color: #000; }
+.hero-titik { display: flex; gap: 6px; }
+.hero-titik button {
+  width: 28px; height: 8px;
+  background: #555;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.hero-titik button[aria-current="true"] { background: #fff; }
+.hero button:focus-visible, .hero a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- 2. Flash sale ---------- */
+.hitung { display: flex; align-items: center; gap: 6px; }
+.hitung span {
+  background: #000;
+  color: #fff;
+  min-width: 46px;
+  padding: 8px 6px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+}
+.hitung i { font-style: normal; font-weight: 700; }
+
+.fs-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 14px;
+}
+.fs-scroll.jalan { scroll-snap-type: none; }
+.fs-scroll:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.fs-card {
+  flex: 0 0 270px;
+  scroll-snap-align: start;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.fs-card:hover { border-color: #000; }
+.fs-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--abu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fs-img img, .mini-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-t {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6b7478;
+  text-align: center;
+  padding: 0 12px;
+}
+.fs-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--merah);
+  color: #fff;
+  padding: 4px 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.fs-info { padding: 14px 12px 8px; flex: 1; }
+.fs-info h3 { font-weight: 500; font-size: 18px; }
+.fs-kat { color: var(--teks-abu); margin-bottom: 8px; }
+.fs-harga strong { color: var(--merah); font-size: 20px; }
+.fs-harga s { color: var(--teks-abu); font-size: 14px; margin-left: 6px; }
+.bar { height: 8px; background: var(--abu); margin: 12px 0 4px; }
+.bar span { display: block; height: 100%; background: var(--merah); }
+.fs-stok { font-size: 14px; color: var(--teks-abu); }
+.fs-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--abu);
+  font-size: 15px;
+}
+.hemat { font-weight: 700; }
+.fs-foot a { text-decoration: underline; font-weight: 500; }
+
+/* ---------- 3. Baru masuk ---------- */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+.mini:hover { border-color: #000; }
+.mini-img { position: relative; flex: 0 0 84px; height: 84px; background: var(--abu); }
+.mini-teks { display: flex; flex-direction: column; min-width: 0; }
+.mini-teks strong { font-size: 18px; font-weight: 500; }
+.mini-teks span { color: var(--teks-abu); }
+.mini-teks em { font-style: normal; font-weight: 700; color: var(--merah); margin-top: 2px; }
+
+/* ---------- 4. Katalog ---------- */
+.kosong-home { padding: 40px 0; color: var(--teks-abu); }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1100px) { .mini-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 800px) {
+  .slide { padding: 36px 20px 76px; min-height: 460px; }
+  .hero-panah { display: none; }
+  .home .blok { margin-top: 40px; }
+}
+@media (max-width: 560px) { .mini-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+
+/* Cegah teks kode promo keluar dari kotak di layar sempit */
+.kode strong, .kode b { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .kode-row { grid-template-columns: 1fr 1fr; }
+  .kode strong { font-size: 24px; letter-spacing: 1px; }
+}
+
+/* ---------- Flash sale: bisa digeser (tombol panah, seret, scrollbar) ---------- */
+.fs-wrap { position: relative; }
+.fs-scroll { scrollbar-width: thin; scrollbar-color: #000 #e6e8ea; cursor: grab; }
+.fs-scroll::-webkit-scrollbar { height: 8px; }
+.fs-scroll::-webkit-scrollbar-track { background: #e6e8ea; }
+.fs-scroll::-webkit-scrollbar-thumb { background: #000; }
+.fs-scroll.menyeret { cursor: grabbing; user-select: none; scroll-behavior: auto; }
+.fs-img .wish { z-index: 3; }
+.fs-panah {
+  position: absolute; top: 38%; z-index: 6;
+  width: 46px; height: 46px; padding: 0;
+  background: #000; color: #fff; border: 1px solid #fff;
+  font-size: 30px; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+}
+.fs-panah:hover { background: #fff; color: #000; border-color: #000; }
+.fs-panah:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.fs-panah.kiri { left: -10px; }
+.fs-panah.kanan { right: -10px; }
+@media (max-width: 600px) { .fs-panah { width: 38px; height: 38px; font-size: 24px; } }
+
+
+/* =====================================================================
+   TEMA SINTVERSE — Beranda (futuristic minimal, ungu)
+   ===================================================================== */
+.home h2 { font-family: var(--f-judul); font-weight: 700; font-size: 28px; letter-spacing: 1px; color: var(--hitam); }
+.blok-sub { color: var(--teks-abu); font-size: 15px; }
+#judul-flash svg { fill: var(--ungu); filter: drop-shadow(0 0 6px rgba(167, 139, 250, .6)); }
+
+/* ---------- Banner ---------- */
+.hero {
+  background:
+    radial-gradient(600px 300px at 85% 10%, rgba(167, 139, 250, .28), transparent 70%),
+    radial-gradient(500px 260px at 10% 100%, rgba(196, 181, 253, .22), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #f7f3ff 55%, #efe8ff 100%);
+  color: var(--hitam);
+  border: 1px solid var(--garis);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--bayang);
+}
+.slide-kecil {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e3d7fc;
+  color: var(--ungu);
+  font-family: var(--f-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 3px;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, .08);
+}
+.home .slide-judul {
+  font-family: var(--f-judul);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--grad-teks);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.slide-teks { color: #4a4663; font-size: 18px; }
+.slide-tombol {
+  background: var(--grad);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-family: var(--f-judul);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, .32);
+  transition: filter .2s, box-shadow .2s;
+}
+.slide-tombol:hover { background: var(--grad); color: #fff; filter: brightness(1.08); box-shadow: var(--glow); }
+
+.kode {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: var(--bayang);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.kode:hover { border-color: #cbb8fb; box-shadow: var(--bayang-angkat); transform: translateY(-2px); }
+.kode span { font-family: var(--f-mono); font-size: 11px; letter-spacing: 2px; color: var(--teks-abu); }
+.kode strong { font-family: var(--f-mono); font-weight: 700; font-size: 26px; letter-spacing: 1px; color: var(--hitam); }
+.kode b {
+  align-self: center;
+  background: var(--ungu-pucat);
+  border: 1px solid #e3d7fc;
+  color: var(--ungu-tua);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-family: var(--f-teks);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+.kode small { font-family: var(--f-mono); font-size: 11px; color: var(--teks-abu); }
+
+.hero-panah {
+  background: #fff;
+  color: var(--hitam);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  font-size: 26px;
+  box-shadow: 0 4px 14px rgba(20, 16, 43, .08);
+  transition: all .2s;
+}
+.hero-panah:hover { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--glow); }
+.hero-jeda { color: var(--ungu); border-color: #dccdfb; border-radius: 999px; font-family: var(--f-mono); font-size: 12px; }
+.hero-jeda:hover { background: var(--ungu-pucat); color: var(--ungu); }
+.hero-titik button { background: #ddd3f7; border-radius: 999px; }
+.hero-titik button[aria-current="true"] { background: var(--grad); }
+.hero button:focus-visible, .hero a:focus-visible { outline: 3px solid var(--ungu-muda); }
+
+/* ---------- Flash sale ---------- */
+.hitung span {
+  background: #fff;
+  color: var(--hitam);
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 20px;
+  padding: 9px 8px;
+  box-shadow: var(--bayang);
+}
+.hitung span:last-of-type { background: var(--ungu-pucat); color: var(--ungu); border-color: #e3d7fc; }
+.hitung i { color: var(--ungu-muda); }
+
+.fs-card {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--bayang);
+  transition: border-color .25s, box-shadow .25s;
+}
+.fs-card:hover { border-color: #cbb8fb; box-shadow: var(--bayang-angkat); }
+.fs-img { background: linear-gradient(160deg, #f7f4ff 0%, #ede7fd 100%); }
+.ph-t { font-family: var(--f-mono); font-size: 13px; letter-spacing: 2px; color: #8b84a8; }
+.fs-badge {
+  background: var(--grad);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, .35);
+}
+.fs-info { padding: 16px 16px 10px; }
+.fs-info h3 { font-family: var(--f-teks); font-weight: 600; font-size: 16px; }
+.fs-info h3 a:hover { color: var(--ungu); }
+.fs-kat { font-family: var(--f-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--teks-abu); }
+.fs-harga strong { font-family: var(--f-judul); font-weight: 700; font-size: 19px; color: var(--ungu); }
+.fs-harga s { font-family: var(--f-mono); font-size: 12px; color: #9a96ab; }
+.bar { height: 6px; background: var(--ungu-pucat); border-radius: 999px; overflow: hidden; }
+.bar span { background: var(--grad); border-radius: 999px; }
+.fs-stok { font-family: var(--f-mono); font-size: 11px; color: var(--teks-abu); }
+.fs-foot { background: #faf7ff; border-top: 1px solid var(--garis); padding: 12px 16px; font-size: 13px; }
+.hemat { font-family: var(--f-mono); font-weight: 600; font-size: 12px; color: var(--ungu-tua); }
+.fs-foot a { color: var(--ungu); font-weight: 600; text-decoration: none; }
+.fs-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.fs-scroll { scrollbar-color: var(--ungu-muda) var(--ungu-pucat); }
+.fs-scroll::-webkit-scrollbar-track { background: var(--ungu-pucat); border-radius: 999px; }
+.fs-scroll::-webkit-scrollbar-thumb { background: var(--ungu-muda); border-radius: 999px; }
+.fs-scroll:focus-visible { outline: 2px solid var(--ungu-muda); border-radius: 16px; }
+.fs-panah {
+  background: #fff;
+  color: var(--hitam);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  font-size: 26px;
+  box-shadow: 0 6px 18px rgba(20, 16, 43, .1);
+  transition: all .2s;
+}
+.fs-panah:hover { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--glow); }
+
+/* ---------- Produk terbaru ---------- */
+.mini {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--bayang);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.mini:hover { border-color: #cbb8fb; box-shadow: var(--bayang-angkat); transform: translateY(-2px); }
+.mini-img { border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, #f7f4ff 0%, #ede7fd 100%); }
+.mini-teks strong { font-family: var(--f-teks); font-weight: 600; font-size: 16px; }
+.mini-teks span { font-family: var(--f-mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--teks-abu); margin-top: 2px; }
+.mini-teks em { font-family: var(--f-judul); font-weight: 700; color: var(--ungu); margin-top: 4px; }
+
+.kosong-home { color: var(--teks-abu); }
+
+@media (max-width: 560px) { .kode strong { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .kode, .mini, .fs-card { transition: none; } .kode:hover, .mini:hover { transform: none; } }
+
+
+/* =====================================================================
+   PEMBARUAN BANNER PROMO (12.12, FREE SHIPPING, FLASH SALE)
+   ===================================================================== */
+.hero.hero-baru {
+  background:
+    linear-gradient(to right, rgba(124, 58, 237, .06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, .06) 1px, transparent 1px),
+    radial-gradient(520px 280px at 90% 15%, rgba(167, 139, 250, .32), transparent 72%),
+    radial-gradient(480px 260px at 10% 88%, rgba(196, 181, 253, .30), transparent 72%),
+    linear-gradient(135deg, #ffffff 0%, #f8f5ff 50%, #efe8ff 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
+  border: 1px solid #e4dafc;
+  border-radius: 24px;
+}
+
+.hero-baru .slide {
+  position: relative;
+  min-height: 380px;
+  padding: 44px 76px 52px;
+  overflow: hidden;
+}
+
+.hero-baru .slide-isi {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-baru .slide-isi-lebar {
+  max-width: 1120px;
+  width: 100%;
+}
+
+.hero-baru .slide-ilustrasi {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(160px, 21vw, 270px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 14px 24px rgba(76, 29, 149, .14));
+}
+
+.hero-baru .slide-ilustrasi.kiri  { left: 68px; }
+.hero-baru .slide-ilustrasi.kanan { right: 68px; }
+.hero-baru .slide-ilustrasi.flash-kiri  { width: clamp(180px, 22vw, 285px); left: 64px; }
+.hero-baru .slide-ilustrasi.flash-kanan { width: clamp(180px, 22vw, 280px); right: 64px; }
+
+.hero-baru .slide-kecil {
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid #d9c8fc;
+  color: #3b2d66;
+  padding: 6px 20px;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, .08);
+}
+
+.hero-baru .slide-judul {
+  font-size: clamp(34px, 5.5vw, 70px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 12px 0 18px;
+  background: linear-gradient(90deg, #171336 0%, #2a1d66 55%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-baru .slide-judul span {
+  background: linear-gradient(90deg, #5b21b6 0%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-baru .slide-teks {
+  color: #2f2c44;
+  font-size: 17px;
+  max-width: 500px;
+  margin-bottom: 24px;
+}
+
+.hero-baru .slide-tombol {
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  background: linear-gradient(90deg, #7c3aed 0%, #9333ea 100%);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, .32);
+}
+
+/* Kartu Kupon / Tiket 12.12 */
+.hero-baru .kode-row {
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.hero-baru .kode.tiket {
+  position: relative;
+  font: inherit;
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%);
+  border: 1.5px solid #cbb7fb;
+  border-radius: 14px;
+  padding: 18px 18px;
+  text-align: center;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(76, 29, 149, .08);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.hero-baru .kode.tiket::before,
+.hero-baru .kode.tiket::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 0;
+  border-left: 1.5px dashed #b9a2f5;
+  pointer-events: none;
+}
+.hero-baru .kode.tiket::before { left: 10px; }
+.hero-baru .kode.tiket::after  { right: 10px; }
+
+.hero-baru .kode.tiket:hover {
+  transform: translateY(-3px);
+  border-color: var(--ungu);
+  box-shadow: 0 12px 26px rgba(124, 58, 237, .16);
+}
+
+.hero-baru .kode.tiket strong {
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #14102b;
+}
+
+.hero-baru .kode.tiket b {
+  border-radius: 999px;
+  background: #d8c4fc;
+  border: 0;
+  color: #3b1775;
+  padding: 5px 14px;
+  font-size: 12px;
+}
+
+.hero-baru .kode.tiket.tersalin {
+  border-color: var(--ungu);
+  background: #f3ebff;
+}
+
+.hero-baru .hero-panah {
+  z-index: 5;
+}
+
+@media (max-width: 1180px) {
+  .hero-baru .slide-ilustrasi {
+    width: 170px;
+    opacity: .92;
+  }
+  .hero-baru .slide-ilustrasi.kiri,
+  .hero-baru .slide-ilustrasi.flash-kiri  { left: 24px; }
+  .hero-baru .slide-ilustrasi.kanan,
+  .hero-baru .slide-ilustrasi.flash-kanan { right: 24px; }
+}
+
+@media (max-width: 960px) {
+  .hero-baru .slide-ilustrasi { display: none; }
+  .hero-baru .slide {
+    padding: 36px 24px 44px;
+    min-height: 340px;
+  }
+}
+
+
+/* Penyesuaian skala font Home & stok habis */
+.home h2 { font-size: 24px !important; }
+.blok-sub { font-size: 15px; }
+.hero-baru .slide-judul { font-size: clamp(28px, 4.2vw, 48px) !important; }
+.home .slide-judul { font-size: clamp(28px, 4.2vw, 48px) !important; }
+.hero-baru .slide-kecil { font-size: 13px; }
+.hero-baru .slide-teks { font-size: 16px; }
+.hero-baru .kode.tiket strong { font-size: 21px; }
+.hero-baru .kode.tiket span, .hero-baru .kode.tiket small { font-size: 12px; }
+.hero-baru .kode.tiket b { font-size: 13px; }
+.hitung span { font-size: 18px; }
+.fs-kat, .fs-stok, .hemat { font-size: 12.5px; }
+.fs-harga s { font-size: 13px; }
+.mini-teks span { font-size: 12.5px; }
+.fs-card.is-habis .fs-stok,
+.fs-card.is-habis .fs-info h3 a,
+.mini.is-habis .mini-stok-habis,
+.mini.is-habis strong { color: #e11d48 !important; }
+
+
+/* =====================================================================
+   SINTVERSE REFERENCE REDESIGN — BANNER FLASH SALE (CLEAN MINIMALIST)
+   ===================================================================== */
+.slide.sv-fs-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 56px 26px !important;
+  background:
+    radial-gradient(ellipse 64% 92% at 50% 50%, #ffffff 0%, #faf8ff 46%, #ede9fe 82%, #e4d8fd 100%) !important;
+  color: #1e1b4b !important;
+  border: 1px solid #eceaf4;
+}
+.slide.sv-fs-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.sv-fs-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.55fr 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.sv-fs-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+.sv-fs-img {
+  position: relative;
+  z-index: 2;
+  max-height: 260px;
+  max-width: 250px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(30, 27, 75, 0.16));
+}
+
+.sv-fs-price-card {
+  position: absolute;
+  z-index: 4;
+  background: #ffffff;
+  border: 1px solid #eceaf4;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 24px rgba(30, 27, 75, 0.1);
+}
+.sv-fs-card-left {
+  top: 42px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 44px;
+}
+.sv-fs-off-badge {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+}
+.sv-fs-off-badge small { font-size: 7.5px; font-weight: 700; letter-spacing: 0.5px; opacity: 0.9; }
+.sv-fs-off-badge b { font-size: 14px; font-weight: 900; margin: 1px 0; }
+.sv-fs-price-txt { text-align: left; }
+.sv-fs-mulai { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
+.sv-fs-price-card strong { display: block; font-size: 16.5px; font-weight: 800; color: #5b21b6; line-height: 1.2; }
+.sv-fs-price-card s { display: block; font-size: 11px; color: #94a3b8; }
+
+.sv-fs-card-right {
+  bottom: 46px;
+  left: 6px;
+  text-align: left;
+  min-width: 118px;
+}
+.sv-fs-stok-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #6d28d9;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.sv-fs-pill-white {
+  position: absolute;
+  z-index: 4;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+.sv-fs-hot-pill { top: 114px; right: 6px; }
+.sv-fs-best-pill { bottom: 10px; left: 6px; }
+
+/* Tengah */
+.sv-fs-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+.sv-fs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.sv-fs-brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  background: #0d091c;
+  border: 2px solid #7c3aed;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2), 0 4px 12px rgba(124, 58, 237, 0.28);
+}
+.sv-fs-brand span { display: flex; flex-direction: column; line-height: 1; text-align: left; }
+.sv-fs-brand strong { font-size: 20px; letter-spacing: 3px; color: #0f0c24; font-weight: 800; }
+.sv-fs-brand strong b { color: #7c3aed; }
+.sv-fs-brand small { font-size: 9.5px; letter-spacing: 3px; color: #7c3aed; font-weight: 700; margin-top: 3px; }
+
+.sv-fs-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.sv-fs-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  font-family: 'Barlow Condensed', 'Segoe UI', sans-serif;
+  font-size: clamp(44px, 5vw, 66px);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.sv-fs-dark { color: #1e1b4b; }
+.sv-fs-purple { color: #7c3aed; }
+.sv-fs-bolt { font-size: clamp(32px, 3.6vw, 46px); color: #facc15; filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.55)); }
+
+.sv-fs-timer-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+.sv-fs-tlabel { font-size: 12px; font-weight: 800; letter-spacing: 0.8px; color: #1e1b4b; }
+.sv-fs-tgroup { display: inline-flex; align-items: flex-start; gap: 6px; }
+.sv-fs-tgroup i { font-style: normal; font-weight: 800; font-size: 18px; color: #1e1b4b; margin-top: 4px; }
+.sv-fs-tbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.sv-fs-tbox b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 32px;
+  border-radius: 7px;
+  background: #1e1b4b;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+}
+.sv-fs-tbox small { font-size: 8.5px; font-weight: 700; letter-spacing: 0.6px; color: #64748b; }
+
+.sv-fs-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.45;
+}
+.sv-fs-sub strong { color: #111827; font-size: 14.5px; letter-spacing: 0.4px; }
+
+.sv-fs-perks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.5px;
+}
+.sv-fs-perks i { font-style: normal; color: #10b981; font-weight: 900; margin-right: 3px; }
+
+.sv-fs-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 30px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.34);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+.sv-fs-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.sv-fs-cta strong { font-size: 14px; font-weight: 800; letter-spacing: 0.8px; }
+.sv-fs-cta small { font-size: 10px; letter-spacing: 1px; color: #ede9fe; margin-top: 1px; }
+
+@media (max-width: 960px) {
+  .slide.sv-fs-banner { padding: 26px 20px !important; }
+  .sv-fs-wrap { grid-template-columns: 1fr; }
+  .sv-fs-side { display: none; }
+}
+
+
+/* =====================================================================
+   SLIDE 1 (12.12 PROMO) & SLIDE 2 (FREE SHIPPING) — UNIFIED CLEAN STYLE
+   ===================================================================== */
+.sv-pill-clean {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+.sv-promo-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.sv-promo-title {
+  font-size: clamp(32px, 4.2vw, 52px) !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.sv-ticket-row {
+  width: 100%;
+  margin-top: 10px;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+.kode.tiket.sv-ticket {
+  position: relative;
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 16px 14px !important;
+  color: #1e1b4b !important;
+  align-items: center;
+  text-align: center;
+  gap: 7px !important;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.kode.tiket.sv-ticket:hover {
+  transform: translateY(-3px);
+  border-color: #a78bfa !important;
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.14);
+}
+.kode.tiket.sv-ticket::before,
+.kode.tiket.sv-ticket::after {
+  display: none !important;
+  content: none !important;
+}
+
+.kode.tiket.sv-ticket-best {
+  border: 2px solid #7c3aed !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%) !important;
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.18);
+}
+
+.sv-tk-top {
+  font-size: 10.5px !important;
+  font-weight: 700;
+  letter-spacing: 1px !important;
+  color: #64748b !important;
+}
+.sv-tk-top em { font-style: normal; color: #7c3aed; font-weight: 800; }
+.sv-tk-code {
+  font-size: 24px !important;
+  font-weight: 900 !important;
+  color: #111827 !important;
+  letter-spacing: 1.5px !important;
+}
+.sv-tk-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6 !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.4px !important;
+}
+.sv-tk-date {
+  font-size: 10.5px !important;
+  color: #94a3b8 !important;
+  font-weight: 600;
+}
+.sv-tk-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: 0.6px !important;
+}
+.sv-tk-btn-solid {
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+.sv-promo-cta {
+  margin-top: 8px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 28px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #111827 !important;
+  text-decoration: none !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  transition: all 0.16s ease;
+}
+.sv-promo-cta:hover { border-color: #7c3aed; color: #6d28d9 !important; transform: translateY(-2px); }
+.sv-promo-cta strong { font-size: 13.5px; font-weight: 800; letter-spacing: 0.6px; }
+.sv-promo-cta small { font-size: 10.5px; color: #64748b; margin-top: 2px; }
+
+/* Slide 2 Free Shipping extras */
+.sv-ship-subhead {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #4c1d95;
+}
+.sv-ship-stamp {
+  position: absolute;
+  top: 22px;
+  right: 12px;
+  z-index: 4;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #e9d5ff;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+.sv-ship-stamp small { font-size: 9.5px; font-weight: 800; color: #334155; letter-spacing: 0.4px; }
+.sv-ship-stamp strong { font-size: 17px; font-weight: 900; color: #7c3aed; margin-top: 2px; }
+
+@media (max-width: 960px) {
+  .sv-ticket-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+  .sv-ticket-row { grid-template-columns: 1fr !important; }
+}

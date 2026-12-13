@@ -1,0 +1,1131 @@
+/* ===== Pesanan, pembayaran, riwayat, dan customer service (sisi pembeli) ===== */
+
+.ly-kecil { font-size: 14px; color: #5f6769; }
+.ly-sapaan { margin: -10px 0 24px; color: #5f6769; font-size: 18px; }
+.ly-sapaan a, .ly-bantuan a { text-decoration: underline; color: #000; }
+.ly-sub { margin-top: 26px; }
+
+.ly-tombol {
+  display: inline-block; box-sizing: border-box; text-align: center;
+  background: #000; color: #fff; border: 1px solid #000; padding: 14px 24px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 2px; text-transform: uppercase;
+}
+.ly-tombol:hover { background: #fff; color: #000; }
+.ly-tombol:focus-visible, .ly-teks:focus-visible, .ly-salin:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.ly-teks { background: none; border: 0; padding: 4px 0; font: inherit; text-decoration: underline; cursor: pointer; color: #000; }
+
+.ly-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+.ly-kartu { border: 1px solid #ddd; padding: 22px; background: #fff; }
+.ly-kartu h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; letter-spacing: 2px; margin-bottom: 14px; }
+.ly-kartu h2.ly-sub { margin-bottom: 10px; }
+
+/* ----- Lencana status ----- */
+.ly-lencana { display: inline-block; padding: 3px 12px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid #000; background: #fff; margin-right: 6px; }
+.s-menunggu_pembayaran, .b-menunggu_verifikasi, .t-terbuka { background: #fff7e0; color: #5c4300; border-color: #d9b44a; }
+.s-diproses { background: #eaf2ff; color: #17386f; border-color: #8fb0e6; }
+.s-dikirim, .b-lunas, .t-dijawab { background: #e8f5ec; color: #15532e; border-color: #8cc4a0; }
+.s-selesai { background: #000; color: #fff; border-color: #000; }
+.s-dibatalkan, .b-ditolak { background: #fdecec; color: #9b0014; border-color: #e6a0a8; }
+.b-belum, .t-ditutup { background: #eceff1; color: #3d4447; border-color: #c4cacd; }
+.ly-status-baris { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+/* ----- Tahap pesanan ----- */
+.ly-langkah { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 28px; padding: 0; counter-reset: langkah; }
+.ly-langkah li { counter-increment: langkah; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; color: #5f6769; }
+.ly-langkah li::before {
+  content: counter(langkah); display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; margin: 0 auto 6px; border: 1px solid #aab0b3; border-radius: 50%; background: #fff;
+}
+.ly-langkah li.selesai { color: #000; }
+.ly-langkah li.selesai::before { background: #000; color: #fff; border-color: #000; content: "\2713"; }
+.ly-langkah li.sekarang { color: #000; font-weight: 700; }
+.ly-langkah li.sekarang::before { border: 3px solid #000; }
+
+/* ----- Barang & ringkasan harga ----- */
+.ly-barang { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+.ly-foto { position: relative; width: 64px; height: 64px; background: #eceff1; overflow: hidden; display: block; }
+.ly-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ly-harga { font-weight: 700; }
+.ly-baris { display: flex; justify-content: space-between; padding: 8px 0; }
+.ly-total { border-top: 1px solid #000; margin-top: 6px; padding-top: 12px; font-weight: 700; font-size: 20px; }
+.ly-total-bayar { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; line-height: 1; margin-bottom: 6px; }
+
+/* ----- Pembayaran ----- */
+.ly-rekening { background: #eceff1; padding: 16px; margin: 16px 0; }
+.ly-rekening p { margin: 0 0 4px; }
+.ly-norek { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; letter-spacing: 2px; word-break: break-all; }
+.ly-salin { margin-top: 8px; background: #fff; border: 1px solid #000; padding: 6px 14px; font: inherit; cursor: pointer; }
+.ly-salin:hover { background: #000; color: #fff; }
+.ly-form { margin-top: 16px; }
+.ly-form label { display: block; font-weight: 500; margin: 12px 0 6px; }
+.ly-form input[type=text], .ly-form input[type=file], .ly-form select, .ly-form textarea {
+  width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #000; background: #fff; font: inherit;
+}
+.ly-form .ly-tombol { margin-top: 14px; }
+.ly-form input:focus-visible, .ly-form select:focus-visible, .ly-form textarea:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.ly-bantuan { margin-top: 22px; font-size: 15px; color: #5f6769; }
+
+/* ----- Riwayat ----- */
+.ly-daftar { display: grid; gap: 12px; }
+.ly-pesanan { display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; border: 1px solid #ddd; padding: 18px 20px; background: #fff; }
+.ly-pesanan:hover { border-color: #000; }
+.ly-no { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; letter-spacing: 1px; }
+.ly-kanan { text-align: right; display: grid; gap: 8px; justify-items: end; }
+
+/* ----- Bantuan / CS ----- */
+.ly-faq { border-bottom: 1px solid #ddd; padding: 12px 0; }
+.ly-faq summary { cursor: pointer; font-weight: 500; }
+.ly-faq summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.ly-faq p { margin: 10px 0 0; color: #3d4447; line-height: 1.5; }
+.ly-tiket { list-style: none; margin: 0; padding: 0; }
+.ly-tiket li { border-bottom: 1px solid #eee; }
+.ly-tiket a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; }
+.ly-tiket-judul { font-weight: 500; }
+.ly-baru { background: #d6001c; color: #fff; font-size: 11px; padding: 2px 6px; margin-left: 6px; letter-spacing: 1px; }
+
+.ly-thread { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 22px; max-width: 760px; }
+.gelembung { max-width: 82%; padding: 10px 14px; border: 1px solid #ddd; background: #fff; }
+.gelembung .siapa { margin: 0 0 4px; font-size: 13px; color: #5f6769; }
+.gelembung .isi { margin: 0; line-height: 1.5; word-break: break-word; }
+.gelembung.user { align-self: flex-end; background: #000; border-color: #000; }
+.gelembung.user .isi { color: #fff; }
+.gelembung.user .siapa { color: #c9cdcf; }
+.gelembung.admin { align-self: flex-start; background: #eceff1; border-color: #eceff1; }
+.ly-balas { max-width: 760px; }
+
+/* ----- Pilihan metode bayar di keranjang ----- */
+.k-metode { border: 0; margin: 14px 0 6px; padding: 0; }
+.k-metode legend { font-weight: 500; margin-bottom: 6px; }
+.k-metode-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #ddd; margin-bottom: 6px; cursor: pointer; font-weight: 400; }
+.k-metode-item:hover { border-color: #000; }
+.k-metode-item input { accent-color: #000; width: 18px; height: 18px; }
+
+@media (max-width: 900px) { .ly-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .ly-langkah li { font-size: 13px; }
+  .ly-langkah li::before { width: 28px; height: 28px; }
+  .ly-kanan { text-align: left; justify-items: start; }
+  .gelembung { max-width: 94%; }
+}
+
+
+/* =====================================================================
+   TEMA SINTVERSE — Pesanan, pembayaran, riwayat, CS
+   ===================================================================== */
+.ly-kecil { color: var(--teks-abu); font-size: 13px; }
+.ly-sapaan { color: var(--teks-abu); font-size: 16px; }
+.ly-sapaan a, .ly-bantuan a { color: var(--ungu); text-decoration: none; }
+.ly-sapaan a:hover, .ly-bantuan a:hover { text-decoration: underline; }
+
+.ly-tombol {
+  background: var(--grad);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-family: var(--f-judul);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, .3);
+  transition: filter .2s, box-shadow .2s;
+}
+.ly-tombol:hover { background: var(--grad); color: #fff; filter: brightness(1.08); box-shadow: var(--glow); }
+.ly-tombol:focus-visible, .ly-teks:focus-visible, .ly-salin:focus-visible { outline-color: var(--ungu-muda); }
+.ly-teks { color: var(--ungu); }
+
+.ly-kartu {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  box-shadow: var(--bayang);
+}
+.ly-kartu h2 { font-family: var(--f-judul); font-weight: 700; font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* Lencana status: bentuk pill */
+.ly-lencana {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--f-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-color: var(--garis);
+}
+.s-selesai { background: var(--grad); color: #fff; border-color: transparent; }
+
+/* Tahap pesanan */
+.ly-langkah li { font-family: var(--f-judul); font-weight: 600; font-size: 13px; letter-spacing: 1px; color: #9a96ab; }
+.ly-langkah li::before { font-family: var(--f-mono); font-weight: 600; border: 1px solid var(--garis); background: #fff; color: var(--teks-abu); }
+.ly-langkah li.selesai { color: var(--hitam); }
+.ly-langkah li.selesai::before { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(124, 58, 237, .3); }
+.ly-langkah li.sekarang { color: var(--ungu); }
+.ly-langkah li.sekarang::before { border: 2px solid var(--ungu); color: var(--ungu); box-shadow: 0 0 0 4px rgba(167, 139, 250, .2); }
+
+/* Barang & harga */
+.ly-barang { border-bottom: 1px solid var(--garis); }
+.ly-foto { border-radius: 10px; background: linear-gradient(160deg, #f7f4ff 0%, #ede7fd 100%); }
+.ly-harga { font-family: var(--f-judul); color: var(--ungu); }
+.ly-baris { font-size: 15px; }
+.ly-total { border-top: 1px solid var(--garis); font-family: var(--f-judul); }
+.ly-total-bayar {
+  font-family: var(--f-judul);
+  font-weight: 700;
+  background: var(--grad-teks);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Pembayaran */
+.ly-rekening { background: var(--ungu-pucat); border: 1px dashed #cbb8fb; border-radius: 14px; }
+.ly-norek { font-family: var(--f-mono); font-weight: 700; font-size: 24px; letter-spacing: 1.5px; color: var(--ungu-tua); }
+.ly-salin {
+  background: #fff;
+  border: 1px solid #dccdfb;
+  border-radius: 999px;
+  color: var(--ungu);
+  font-family: var(--f-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+.ly-salin:hover { background: var(--ungu); color: #fff; border-color: var(--ungu); }
+.ly-form label { font-family: var(--f-mono); font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--teks-abu); }
+.ly-form input[type=text], .ly-form input[type=file], .ly-form select, .ly-form textarea {
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  background: #fdfcff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.ly-form input:focus-visible, .ly-form select:focus-visible, .ly-form textarea:focus-visible {
+  outline: none; border-color: var(--ungu-muda); box-shadow: 0 0 0 3px rgba(167, 139, 250, .22);
+}
+.ly-bantuan { color: var(--teks-abu); font-size: 14px; }
+
+/* Riwayat */
+.ly-pesanan {
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  box-shadow: var(--bayang);
+  transition: border-color .2s, box-shadow .2s;
+}
+.ly-pesanan:hover { border-color: #cbb8fb; box-shadow: var(--bayang-angkat); }
+.ly-no { font-family: var(--f-mono); font-weight: 700; font-size: 18px; color: var(--hitam); }
+
+/* Bantuan / CS */
+.ly-faq { border-bottom: 1px solid var(--garis); }
+.ly-faq summary { font-weight: 600; }
+.ly-faq summary:hover { color: var(--ungu); }
+.ly-faq p { color: #4a4663; }
+.ly-tiket li { border-bottom: 1px solid var(--garis); }
+.ly-tiket a:hover .ly-tiket-judul { color: var(--ungu); }
+.ly-baru { background: var(--grad); border-radius: 999px; font-family: var(--f-mono); padding: 2px 8px; }
+
+.gelembung { border-radius: 16px; border: 1px solid var(--garis); }
+.gelembung .siapa { font-family: var(--f-mono); font-size: 11px; }
+.gelembung.user { background: var(--grad); border-color: transparent; border-bottom-right-radius: 4px; box-shadow: 0 6px 16px rgba(124, 58, 237, .25); }
+.gelembung.user .siapa { color: #e4d8ff; }
+.gelembung.admin { background: var(--ungu-pucat); border-color: #e9dffd; border-bottom-left-radius: 4px; }
+
+/* Metode bayar di keranjang */
+.k-metode legend { font-family: var(--f-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--teks-abu); }
+.k-metode-item { border: 1px solid var(--garis); border-radius: 12px; transition: border-color .2s, background .2s; }
+.k-metode-item:hover { border-color: var(--ungu-muda); }
+.k-metode-item:has(input:checked) { border-color: var(--ungu); background: var(--ungu-pucat); box-shadow: 0 0 0 3px rgba(167, 139, 250, .18); }
+.k-metode-item input { accent-color: var(--ungu); }
+
+
+/* =====================================================================
+   FITUR RETUR BARANG (SISI PEMBELI)
+   ===================================================================== */
+.ly-lencana-baris { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ly-lencana.r-menunggu             { background: #fef3c7; color: #92400e; }
+.ly-lencana.r-disetujui            { background: #dbeafe; color: #1e40af; }
+.ly-lencana.r-barang_dikirim_balik { background: #ede9fe; color: #5b21b6; }
+.ly-lencana.r-selesai              { background: #dcfce7; color: #166534; }
+.ly-lencana.r-ditolak              { background: #fee2e2; color: #991b1b; }
+
+.ly-retur { margin-top: 22px; }
+.ly-retur-info { display: flex; flex-direction: column; gap: 10px; }
+.ly-retur-blok { margin-top: 6px; }
+.ly-retur-foto {
+  display: block;
+  max-width: 240px;
+  max-height: 240px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--garis);
+  margin-top: 6px;
+}
+.ly-retur-catatan {
+  background: var(--ungu-pucat);
+  border-left: 4px solid var(--ungu);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+.ly-retur-catatan.ditolak {
+  background: #fff1f3;
+  border-left-color: #e11d48;
+  color: #9f1239;
+}
+.ly-retur-lipat { margin-top: 12px; }
+.ly-retur-lipat summary {
+  list-style: none;
+  display: inline-block;
+  cursor: pointer;
+}
+.ly-retur-lipat summary::-webkit-details-marker { display: none; }
+.ly-tombol-outline {
+  background: #fff;
+  color: var(--ungu);
+  border: 1.5px solid var(--ungu);
+}
+.ly-tombol-outline:hover {
+  background: var(--ungu);
+  color: #fff;
+}
+.ly-retur-resi { margin-top: 10px; }
+.ly-retur-resi-grup {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ly-retur-resi-grup input { flex: 1; }
+@media (max-width: 600px) {
+  .ly-retur-resi-grup { flex-direction: column; align-items: stretch; }
+}
+
+
+/* =====================================================================
+   FITUR VOUCHER DISKON DI KERANJANG / CHECKOUT
+   ===================================================================== */
+.k-voucher {
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--garis);
+}
+.k-voucher-form label {
+  display: block;
+  margin-top: 0 !important;
+  margin-bottom: 6px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--teks-abu);
+}
+.k-voucher-grup {
+  display: flex;
+  gap: 8px;
+}
+.k-voucher-grup input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  background: #fdfcff;
+  font-family: var(--f-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.k-voucher-grup input:focus {
+  outline: none;
+  border-color: var(--ungu-muda);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, .22);
+}
+.k-voucher-btn {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--grad);
+  color: #fff;
+  font-family: var(--f-judul);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.k-voucher-btn:hover { filter: brightness(1.08); }
+.k-voucher-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--teks-abu);
+  line-height: 1.5;
+}
+.k-voucher-hint code {
+  background: var(--ungu-pucat);
+  color: var(--ungu-tua);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.k-voucher-aktif {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ungu-pucat);
+  border: 1px solid #d9c8fc;
+}
+.k-voucher-kode {
+  display: block;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ungu-tua);
+}
+.k-voucher-aktif small {
+  display: block;
+  font-size: 12px;
+  color: #5b21b6;
+  margin-top: 2px;
+}
+.k-voucher-hapus {
+  background: #fff;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.k-voucher-hapus:hover { background: #be123c; color: #fff; }
+.k-diskon-baris {
+  color: #166534;
+  font-weight: 600;
+}
+
+
+/* =====================================================================
+   CETAK INVOICE / STRUK PESANAN RESMI (pesanan_detail.php)
+   ===================================================================== */
+.ly-kepala-cetak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ly-kepala-cetak h1 { margin-bottom: 12px; }
+.inv-print-header { display: none; }
+
+@media print {
+  .topbar, .navbar, .breadcrumb, .site-footer, .cs-float, .sv-intro,
+  .no-print, .ly-langkah, .ly-form, .ly-bantuan, .ly-salin, .ly-retur, .notif {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .inv-print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #000;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .inv-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .inv-brand strong { font-size: 20px; letter-spacing: 2px; }
+  .inv-meta { text-align: right; font-size: 13px; line-height: 1.5; }
+  .ly-kepala-cetak, .ly-status-baris { display: none !important; }
+  .ly-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .ly-kartu {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-inside: avoid;
+  }
+}
+
+/* =====================================================================
+   TIMER BATAS WAKTU PEMBAYARAN (30 MENIT)
+   ===================================================================== */
+.ly-timer-box {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #d9b44a;
+  border-radius: 12px;
+  background: #fffbeb;
+  display: grid;
+  gap: 4px;
+}
+.ly-timer-label {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #785500;
+}
+.ly-timer-angka {
+  font-family: var(--f-mono);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  color: #14102b;
+}
+.ly-timer-box.mendesak,
+.ly-timer-box.habis {
+  border-color: #e11d48;
+  background: #fff1f3;
+}
+.ly-timer-box.mendesak .ly-timer-label,
+.ly-timer-box.habis .ly-timer-label,
+.ly-timer-box.mendesak .ly-timer-angka,
+.ly-timer-box.habis .ly-timer-angka {
+  color: #be123c;
+}
+body.tema-gelap .ly-timer-box {
+  background: #2b2210;
+  border-color: #856404;
+}
+body.tema-gelap .ly-timer-label { color: #fde68a; }
+body.tema-gelap .ly-timer-angka { color: #fef3c7; }
+body.tema-gelap .ly-timer-box.mendesak,
+body.tema-gelap .ly-timer-box.habis {
+  background: #331422;
+  border-color: #9f1239;
+}
+body.tema-gelap .ly-timer-box.mendesak .ly-timer-angka,
+body.tema-gelap .ly-timer-box.habis .ly-timer-angka { color: #fda4af; }
+
+
+/* Penyesuaian font Layanan / Pesanan & Widget Pesanan Saya (Referensi Shopee-style) */
+.ly-kecil { font-size: 13.5px; }
+.ly-lencana { font-size: 12px; }
+.ly-langkah li { font-size: 13.5px; }
+.ly-timer-angka { font-size: 26px !important; }
+.ly-norek { font-size: 20px !important; }
+
+/* Card "Pesanan Saya" dengan 4 ikon status terpisah (Belum Bayar, Dikemas, Dikirim, Beri Penilaian) */
+.psn-hub-card {
+  background: var(--putih, #fff);
+  border: 1px solid var(--garis, #ece7f7);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--bayang);
+}
+.psn-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--garis, #ece7f7);
+  gap: 12px;
+}
+.psn-hub-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-judul);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--hitam);
+}
+.psn-hub-title svg {
+  color: var(--ungu, #7c3aed);
+  flex-shrink: 0;
+}
+.psn-hub-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--teks-abu);
+  text-decoration: none;
+  transition: color .2s;
+}
+.psn-hub-all:hover { color: var(--ungu, #7c3aed); }
+.psn-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding-top: 16px;
+}
+.psn-hub-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: var(--hitam);
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .15s, color .2s;
+}
+.psn-hub-item:hover {
+  background: var(--ungu-pucat, #f4eefe);
+  border-color: #dccdfb;
+  color: var(--ungu, #7c3aed);
+  transform: translateY(-2px);
+}
+.psn-hub-item.aktif {
+  background: var(--ungu-pucat, #f4eefe);
+  border-color: var(--ungu, #7c3aed);
+  color: var(--ungu, #7c3aed);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, .14);
+}
+.psn-hub-ikon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--abu, #f3f0fb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+.psn-hub-item.aktif .psn-hub-ikon {
+  background: var(--grad);
+  color: #fff;
+}
+.psn-hub-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+.psn-hub-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.psn-nilai-btn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid var(--ungu, #7c3aed);
+  color: var(--ungu, #7c3aed);
+  font-family: var(--f-judul);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .8px;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.psn-nilai-btn:hover {
+  background: var(--ungu, #7c3aed);
+  color: #fff;
+}
+body.tema-gelap .psn-hub-card {
+  background: #17122c;
+  border-color: #2c2352;
+}
+body.tema-gelap .psn-hub-head {
+  border-bottom-color: #2c2352;
+}
+body.tema-gelap .psn-hub-title { color: #f3f0ff; }
+body.tema-gelap .psn-hub-item { color: #ece9f8; }
+body.tema-gelap .psn-hub-ikon { background: #231b45; }
+body.tema-gelap .psn-hub-item:hover,
+body.tema-gelap .psn-hub-item.aktif {
+  background: #241c45;
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+@media (max-width: 600px) {
+  .psn-hub-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* =====================================================================
+   SINTVERSE REFERENCE REDESIGN — CHECKOUT & ORDER TRACKING
+   ===================================================================== */
+.sv-checkout-page {
+  max-width: 1180px !important;
+  margin: 28px auto 52px !important;
+}
+.sv-checkout-shell {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border: 1px solid #eceaf4;
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.06);
+}
+.sv-checkout-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.sv-checkout-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.8vw, 30px);
+  letter-spacing: 1px;
+  color: #111827;
+}
+.sv-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+.sv-stepper li.done i { color: #10b981; font-style: normal; font-weight: 800; }
+.sv-stepper li.active { color: #111827; font-weight: 800; }
+.sv-stepper li.sep { color: #cbd5e1; font-size: 16px; }
+
+.sv-checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+.sv-checkout-left,
+.sv-checkout-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sv-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+.sv-card-title {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #111827;
+  text-transform: uppercase;
+}
+.sv-pay-list { display: flex; flex-direction: column; gap: 12px; }
+.sv-pay-acc {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.sv-pay-acc.is-open {
+  border-color: #8b5cf6;
+  background: #faf8ff;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+.sv-pay-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  margin: 0;
+  font-weight: 700;
+  color: #1e293b;
+}
+.sv-pay-head input[type="radio"] { accent-color: #7c3aed; width: 17px; height: 17px; margin: 0; }
+.sv-pay-badge {
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #fff;
+  background: #4c1d95;
+}
+.sv-pay-dana { background: #108ee9; }
+.sv-pay-bri { background: #00529c; }
+.sv-pay-qris { background: #111827; }
+.sv-pay-name { flex: 1; font-size: 14.5px; }
+.sv-pay-chev { color: #64748b; font-size: 18px; transition: transform 0.2s ease; }
+.sv-pay-acc.is-open .sv-pay-chev { transform: rotate(180deg); color: #7c3aed; }
+
+.sv-pay-body { display: none; padding: 0 16px 16px; }
+.sv-pay-acc.is-open .sv-pay-body { display: block; }
+
+.sv-qris-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding-top: 6px;
+}
+.sv-qris-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+}
+.sv-qris-box small { font-size: 10.5px; color: #64748b; margin-top: 6px; font-weight: 600; }
+.sv-qris-lbl { margin: 0; font-size: 12.5px; color: #64748b; }
+.sv-qris-amt { margin: 2px 0 12px; font-size: 22px; font-weight: 800; color: #111827; }
+
+.sv-timer-grad {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #a855f7 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.32);
+}
+.sv-tg-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ede9fe;
+  margin-bottom: 8px;
+}
+.sv-tg-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.sv-tg-digits span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 19px;
+  font-weight: 800;
+}
+.sv-tg-digits i { font-style: normal; font-weight: 800; font-size: 18px; }
+.sv-timer-grad small { display: block; font-size: 11px; color: #f3e8ff; }
+
+.sv-bank-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.sv-bank-detail small { display: block; font-size: 12px; color: #64748b; }
+.sv-bank-detail strong { font-size: 17px; color: #111827; letter-spacing: 0.6px; }
+.sv-copy-mini {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid #c4b5fd;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sv-copy-mini:hover { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+
+.sv-ship-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sv-field-lbl { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+.sv-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #fdfcff;
+  font: inherit;
+  font-size: 13.5px;
+  color: #111827;
+}
+.sv-input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12); }
+
+/* Ringkasan Pesanan (Kanan) */
+.sv-summary-card { position: sticky; top: 20px; }
+.sv-sum-items { display: flex; flex-direction: column; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
+.sv-sum-item { display: flex; align-items: center; gap: 12px; }
+.sv-sum-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; border: 1px solid #e5e7eb; background: #f8fafc; }
+.sv-sum-item-info { flex: 1; min-width: 0; }
+.sv-sum-item-info strong { display: block; font-size: 13.5px; color: #111827; line-height: 1.3; }
+.sv-sum-item-info small { color: #64748b; font-size: 12px; }
+.sv-sum-item-price { font-weight: 700; font-size: 13.5px; color: #111827; white-space: nowrap; }
+.sv-voucher-box { margin: 14px 0; }
+.sv-sum-rows { display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+.sv-sum-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 13.5px; color: #334155; }
+.sv-sum-row small { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.sv-sum-row.sv-row-green strong { color: #059669; }
+.sv-sum-total { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-size: 16px; font-weight: 800; color: #111827; }
+.sv-sum-total strong { font-size: 20px; color: #111827; }
+.sv-btn-confirm {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.9px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.3);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.sv-btn-confirm:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.sv-sum-note { margin: 10px 0 0; font-size: 12px; color: #64748b; text-align: center; }
+
+/* =====================================================================
+   PELACAKAN PESANAN / ORDER TRACKING CARD (Referensi 4)
+   ===================================================================== */
+.sv-track-card {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(76, 29, 149, 0.06);
+  margin: 18px 0 26px;
+}
+.sv-track-head {
+  padding: 22px 28px;
+  border-bottom: 1px solid #eceaf4;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.sv-track-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #111827;
+}
+.sv-track-code { margin: 4px 0 0; font-size: 13px; color: #64748b; font-weight: 600; }
+.sv-track-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sv-track-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f5f3ff;
+  border: 1.5px solid #c4b5fd;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.18);
+}
+.sv-track-pill.s-selesai { background: #ecfdf5; border-color: #6ee7b7; color: #047857; box-shadow: none; }
+.sv-track-pill.s-dibatalkan { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; box-shadow: none; }
+
+.sv-track-body { padding: 22px 28px 26px; }
+.sv-track-meta {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: #334155;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sv-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.sv-tl-item {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+.sv-tl-item:last-child { padding-bottom: 0; }
+.sv-tl-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: #8b5cf6;
+}
+.sv-tl-item.is-active:not(:last-child)::before,
+.sv-tl-item.is-pending:not(:last-child)::before {
+  background: repeating-linear-gradient(to bottom, #cbd5e1 0 4px, transparent 4px 8px);
+}
+.sv-tl-dot {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+.sv-tl-item.is-done .sv-tl-dot {
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+.sv-tl-item.is-active .sv-tl-dot {
+  background: #7c3aed;
+  border: 5px solid #ddd6fe;
+  box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.16);
+}
+.sv-tl-item.is-pending .sv-tl-dot {
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+}
+.sv-tl-content strong { display: block; font-size: 15px; color: #111827; margin-bottom: 2px; }
+.sv-tl-content small { font-size: 13px; color: #64748b; }
+.sv-tl-item.is-pending .sv-tl-content strong { color: #94a3b8; }
+
+.sv-track-foot {
+  padding: 14px 28px;
+  border-top: 1px solid #eceaf4;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.sv-tf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sv-tf-btn:hover { color: #7c3aed; }
+
+@media (max-width: 900px) {
+  .sv-checkout-shell { padding: 20px; }
+  .sv-checkout-grid { grid-template-columns: 1fr; }
+  .sv-qris-grid { grid-template-columns: 1fr; }
+  .sv-ship-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .sv-track-head, .sv-track-body, .sv-track-foot { padding-left: 18px; padding-right: 18px; }
+}
+body.tema-gelap .sv-checkout-shell,
+body.tema-gelap .sv-card,
+body.tema-gelap .sv-track-card,
+body.tema-gelap .sv-track-head,
+body.tema-gelap .sv-track-foot,
+body.tema-gelap .sv-pay-acc {
+  background: #18132c;
+  border-color: #2e2550;
+  color: #f1f5f9;
+}
+body.tema-gelap .sv-checkout-header h1,
+body.tema-gelap .sv-card-title,
+body.tema-gelap .sv-track-head h2,
+body.tema-gelap .sv-tl-content strong,
+body.tema-gelap .sv-sum-total,
+body.tema-gelap .sv-sum-total strong,
+body.tema-gelap .sv-qris-amt,
+body.tema-gelap .sv-pay-head { color: #f8fafc; }
+body.tema-gelap .sv-pay-acc.is-open { background: #211942; }
+body.tema-gelap .sv-input { background: #1e1836; border-color: #3b3064; color: #f8fafc; }
+body.tema-gelap .sv-tf-btn { color: #cbd5e1; }
+
+/* Tombol & Panel Batalkan Pesanan di Card Order Tracking */
+.sv-tf-btn-danger {
+  margin-left: auto;
+  color: #dc2626 !important;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+}
+.sv-tf-btn-danger:hover { background: #dc2626; color: #ffffff !important; border-color: #dc2626; }
+.sv-track-batal-panel {
+  padding: 16px 28px 20px;
+  border-top: 1px solid #fecdd3;
+  background: #fff1f2;
+}
+.sv-track-batal-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9f1239;
+  margin-bottom: 8px;
+}
+.sv-track-batal-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sv-track-batal-row select { flex: 1; min-width: 240px; }
+.sv-btn-batal-confirm {
+  height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+.sv-btn-batal-confirm:hover { background: #b91c1c; }
+body.tema-gelap .sv-track-batal-panel { background: #2c121b; border-color: #7f1d1d; }
+body.tema-gelap .sv-track-batal-panel label { color: #fda4af; }
